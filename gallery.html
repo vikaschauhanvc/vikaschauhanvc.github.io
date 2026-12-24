@@ -15,8 +15,11 @@
 <a class="photo" href="photogallery/pithoragarh/c32c9d3b5ebcee4697c486b040f15121.jpg" data-caption="Pithoragarh — Photo 4"><img src="photogallery/pithoragarh/c32c9d3b5ebcee4697c486b040f15121.jpg" alt="Pithoragarh — Photo 4" loading="lazy" decoding="async"></a></div></section>
 <section class="album" id="kajligarh"><h2>Kajligarh</h2><div class="photos"><a class="photo" href="photogallery/kajligarh/1.jpg" data-caption="Kajligarh — Photo 1"><img src="photogallery/kajligarh/1.jpg" alt="Kajligarh — Photo 1" loading="lazy" decoding="async"></a>
 <a class="photo" href="photogallery/kajligarh/2.jpg" data-caption="Kajligarh — Photo 2"><img src="photogallery/kajligarh/2.jpg" alt="Kajligarh — Photo 2" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/kajligarh/3.jpg" data-caption="Kajligarh — Photo 3"><img src="photogallery/kajligarh/3.jpg" alt="Kajligarh — Photo 3" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/kajligarh/4.jpg" data-caption="Kajligarh — Photo 4"><img src="photogallery/kajligarh/4.jpg" alt="Kajligarh — Photo 4" loading="lazy" decoding="async"></a></div></section></main><footer></footer><dialog id="viewer" aria-label="Photo viewer"><div class="controls"><button id="prev" type="button" aria-label="Previous photo">&#8592;</button><span id="caption"></span><button id="next" type="button" aria-label="Next photo">&#8594;</button><button id="close" type="button">Close</button></div><img id="full" alt=""></dialog><script>
+
+</div></section></main><footer></footer><dialog id="viewer" aria-label="Photo viewer"><div class="controls"><button id="prev" type="button" aria-label="Previous photo">&#8592;</button><span id="caption"></span><button id="next" type="button" aria-label="Next photo">&#8594;</button><button id="close" type="button">Close</button></div><img id="full" alt=""></dialog><script>
+
+  
+  
 const viewer=document.getElementById('viewer'), full=document.getElementById('full'), caption=document.getElementById('caption'); let items=[], index=0;
 function show(){const a=items[index];full.src=a.href;full.alt=a.dataset.caption;caption.textContent=a.dataset.caption;}
 function move(n){index=(index+n+items.length)%items.length;show();}
