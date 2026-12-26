@@ -1,0 +1,39 @@
+Course Name: Generative AI and Applications
+Course Code: AIMI0301
+Course Level: B. Tech (Minor)
+Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
+
+Course Name: Computer System Architecture
+Course Code: ITDC0209
+Course Level: B. Tech (Information Technology)
+Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
+
+Course Name: Fundamentals of Software Development
+Course Code: ITDC0212
+Course Level: B. Tech (Electrical Engineering)
+Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
+
+Course Name: Next Generation Databases
+Course Code: IT-507
+Course Level: M. Tech (Data Analytics)
+Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
+
+Course Name: Problem Solving using Python
+Course Code: ITFC0101
+Course Level: B. Tech
+Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
+
+Course Name: Information and Coding Theory
+Course Code: MTMC-518
+Course Level: M. Tech (Mathematics and Computing)
+Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
+
+Course Name: Software Engineering
+Course Code: ITDC0206
+Course Level: B. Tech (Information Technology)
+Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
+
+Course Name: Introduction to Programming in C
+Course Code: IT1001
+Course Level: B. Tech
+Institute: Indian Institute of Information Technology, Design & Manufacturing Jabalpur
