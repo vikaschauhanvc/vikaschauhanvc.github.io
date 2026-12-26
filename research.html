@@ -3,7 +3,63 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research | Dr. Vikas Chauhan</title>
 <meta name="description" content="Academic website of Dr. Vikas Chauhan, Assistant Professor of Information Technology, NIT Jalandhar.">
-<link rel="icon" href="v.ico"><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" href="v.ico"><link rel="stylesheet" href="style.css"><style>
+  .research-interest-panel .research-interest-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .research-interest-panel .research-interest-list > li {
+    background: #f3f7fb;
+    border: 1px solid var(--line, #dce5ed);
+    border-radius: 8px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 54px;
+    color: var(--navy, #172d44);
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  @media (max-width: 650px) {
+    .research-interest-panel .research-interest-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* Consistent alignment and spacing for project details. */
+  .research-projects-panel .paper-card h3,
+  .research-projects-panel .paper-card p {
+    text-align: left;
+    max-width: none;
+  }
+  .research-projects-panel .paper-card .project-description,
+  .research-projects-panel .paper-card .project-objectives {
+    text-align: justify;
+    hyphens: auto;
+    line-height: 1.7;
+  }
+  .research-projects-panel .paper-card .project-description {
+    margin-top: 12px;
+  }
+  .research-projects-panel .paper-card .project-objectives {
+    margin-top: 8px;
+  }
+  @media (max-width: 650px) {
+    .research-projects-panel .paper-card .project-description,
+    .research-projects-panel .paper-card .project-objectives {
+      text-align: left;
+    }
+  }
+</style>
+</head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner"><a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">VC</span><span>Dr. Vikas Chauhan<small>Assistant Professor · NIT Jalandhar</small></span></a>
 <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="aboutme.html">Qualifications</a><a href="teaching.html">Teaching</a><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="gallery.html">Gallery</a><a href="https://medium.com/@vikaschauhanvc" target="_blank" rel="noopener">Blogs ↗</a></nav></div></header>
@@ -15,16 +71,37 @@
 <div class="contact-line"><strong>Email:</strong><a href="mailto:chauhanv@nitj.ac.in">chauhanv@nitj.ac.in</a><a href="mailto:vikaschauhan.kec@gmail.com">vikaschauhan.kec@gmail.com</a></div>
 <div class="social-links" aria-label="Academic and social profiles"><a href="https://www.researchgate.net/profile/Vikas-Chauhan-15" target="_blank" rel="noopener"><img src="rg.png" alt="" onerror="this.hidden=true">ResearchGate</a><a href="https://www.linkedin.com/in/vikas-chauhan-32209033/" target="_blank" rel="noopener"><img src="linkedin.png" alt="" onerror="this.hidden=true">LinkedIn</a><a href="https://scholar.google.com/citations?user=fVs2mqcAAAAJ&amp;hl=en" target="_blank" rel="noopener"><img src="scholar.png" alt="" onerror="this.hidden=true">Google Scholar</a><a href="https://github.com/vikaschauhanvc" target="_blank" rel="noopener"><img src="github.png" alt="" onerror="this.hidden=true">GitHub</a><a href="https://twitter.com/vikaschauhanvc" target="_blank" rel="noopener"><img src="twitter.jpeg" alt="" onerror="this.hidden=true">X</a></div>
 </div></section>
-<section class="panel"><h2>Research Interests</h2>
-<ul class="research-bullets">
-  <li>Machine Learning and Deep Learning</li>
+<section class="panel research-interest-panel" aria-labelledby="research-interests">
+<h2 id="research-interests">Research Interests</h2>
+<ul class="research-interest-list" role="list">
+  <li>Multilabel Classification</li>
+  <li>Noniterative Learning</li>
   <li>Computer Vision</li>
   <li>Hyperspectral Imaging</li>
   <li>Spatiotemporal Forecasting</li>
   <li>Precision Agriculture</li>
-  <li>Multilabel Classification</li>
-  <li>Noniterative Learning</li>
-</ul></section></main>
+</ul></section>
+<section class="panel research-projects-panel" aria-labelledby="research-projects">
+  <h2 id="research-projects">Research Projects</h2>
+  <p style="margin-bottom: 16px;">Sanctioned research projects.</p>
+
+  <article class="paper-card">
+    <h3>Traffic Flow Forecasting in Indian Road Scenarios</h3>
+    <p><strong>Status:</strong> Sanctioned</p>
+    <p><strong>Sanctioned under:</strong> Seed Fund, NIT Jalandhar</p>
+    <p class="project-description">This research focuses on developing intelligent traffic forecasting models for heterogeneous Indian road networks, characterized by mixed vehicle types, non-lane-based traffic, and varying road and environmental conditions. The project explores adaptive spatio-temporal graph learning, attention-based architectures, and multi-horizon forecasting to capture complex spatial and temporal dependencies in traffic data.</p>
+    <p class="project-objectives"><strong>Research objectives:</strong> Accurate and reliable traffic flow prediction, heterogeneity-aware modeling, explainability, uncertainty quantification, and robust intelligent transportation systems.</p>
+  </article>
+
+  <article class="paper-card" style="margin-bottom: 0;">
+    <h3>Deep Learning based Image Plant Phenotyping for Agricultural Crops</h3>
+    <p><strong>Status:</strong> Sanctioned</p>
+    <p><strong>Sanctioned under:</strong> AgriHub: Innovation Hub for Agriculture (AI/ML &amp; Deep Learning Center of Excellence)</p>
+    <p class="project-description">This project focuses on developing deep learning-based image analysis techniques for automated plant phenotyping of agricultural crops. It explores image-based characterization of plant traits, crop health, growth patterns, and disease-related visual symptoms using computer vision and intelligent learning algorithms.</p>
+    <p class="project-objectives"><strong>Research objectives:</strong> Automated extraction and analysis of plant phenotypic traits, crop health assessment, robust image-based agricultural monitoring, and decision support for precision agriculture.</p>
+  </article>
+</section>
+</main>
 <footer class="site-footer"><div class="wrap footer-inner"><span><strong>Dr. Vikas Chauhan</strong> · Department of Information Technology · NIT Jalandhar</span><a href="mailto:chauhanv@nitj.ac.in">chauhanv@nitj.ac.in</a></div></footer>
 
 </body></html>
