@@ -3,7 +3,96 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gallery | Dr. Vikas Chauhan</title>
 <meta name="description" content="Academic website of Dr. Vikas Chauhan, Assistant Professor of Information Technology, NIT Jalandhar.">
-<link rel="icon" href="v.ico"><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" href="v.ico"><link rel="stylesheet" href="style.css"><style>
+  #gallery-albums {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+  }
+  #gallery-albums .album-tile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    appearance: none;
+    padding: 0;
+    font: inherit;
+    color: var(--navy, #172d44);
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--line, #dce5ed);
+    border-radius: 10px;
+    box-shadow: var(--shadow, 0 8px 26px rgba(23,45,68,.06));
+    overflow: hidden;
+    cursor: pointer;
+  }
+  #gallery-albums .album-tile:disabled { cursor: default; }
+  #gallery-albums .album-tile:focus-visible { outline: 3px solid #7ca9d8; outline-offset: 3px; }
+  #gallery-albums .album-cover {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e6edf5;
+    color: var(--muted, #586a7d);
+    font-size: 13px;
+  }
+  #gallery-albums .album-cover img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  #gallery-albums .album-title {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  #gallery-albums .album-tile:not(:disabled):hover { border-color: #7298bd; }
+  #gallery-status:not([hidden]) { margin-top: 16px; }
+  #viewer {
+    box-sizing: border-box;
+    width: min(1000px, 94vw);
+    max-width: 94vw; max-height: 94vh;
+    border: 0; padding: 12px;
+    background: #172d44; color: #fff;
+    border-radius: 12px;
+  }
+  #viewer .viewer-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  #viewer .viewer-stage {
+    display: grid;
+    grid-template-columns: 42px minmax(0,1fr) 42px;
+    gap: 10px; align-items: center;
+  }
+  #viewer #full {
+    display: block; width: 100%; height: min(68vh, 650px);
+    max-width: 100%; max-height: 68vh; object-fit: contain; margin: auto;
+  }
+  #viewer .viewer-stage button {
+    padding: 7px 0; width: 42px; min-height: 44px;
+    font-size: 24px; line-height: 1;
+  }
+  #viewer button:disabled { opacity: .35; cursor: default; }
+  #viewer #caption { margin: 11px 0 2px; color: #fff; overflow-wrap: anywhere; }
+  @media (max-width: 850px) {
+    #gallery-albums { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  }
+  @media (max-width: 440px) {
+    #gallery-albums { gap: 9px; }
+    #gallery-albums .album-title { font-size: 13px; min-height: 48px; padding: 8px; }
+    #viewer .viewer-stage { grid-template-columns: 32px minmax(0,1fr) 32px; gap: 4px; }
+    #viewer .viewer-stage button { width: 32px; }
+    #viewer #full { height: 54vh; }
+  }
+</style>
+</head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner"><a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">VC</span><span>Dr. Vikas Chauhan<small>Assistant Professor · NIT Jalandhar</small></span></a>
 <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="aboutme.html">Qualifications</a><a href="teaching.html">Teaching</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="gallery.html" aria-current="page">Gallery</a><a href="https://medium.com/@vikaschauhanvc" target="_blank" rel="noopener">Blogs ↗</a></nav></div></header>
@@ -15,36 +104,19 @@
 <div class="contact-line"><strong>Email:</strong><a href="mailto:chauhanv@nitj.ac.in">chauhanv@nitj.ac.in</a><a href="mailto:vikaschauhan.kec@gmail.com">vikaschauhan.kec@gmail.com</a></div>
 <div class="social-links" aria-label="Academic and social profiles"><a href="https://www.researchgate.net/profile/Vikas-Chauhan-15" target="_blank" rel="noopener"><img src="rg.png" alt="" onerror="this.hidden=true">ResearchGate</a><a href="https://www.linkedin.com/in/vikas-chauhan-32209033/" target="_blank" rel="noopener"><img src="linkedin.png" alt="" onerror="this.hidden=true">LinkedIn</a><a href="https://scholar.google.com/citations?user=fVs2mqcAAAAJ&amp;hl=en" target="_blank" rel="noopener"><img src="scholar.png" alt="" onerror="this.hidden=true">Google Scholar</a><a href="https://github.com/vikaschauhanvc" target="_blank" rel="noopener"><img src="github.png" alt="" onerror="this.hidden=true">GitHub</a><a href="https://twitter.com/vikaschauhanvc" target="_blank" rel="noopener"><img src="twitter.jpeg" alt="" onerror="this.hidden=true">X</a></div>
 </div></section>
-<section class="album" id="ssci"><h2>IEEE SSCI 2018</h2><div class="photos">
-<a class="photo" href="photogallery/ssci/1.jpg" data-caption="SSCI — Photo 1">
-<img src="photogallery/ssci/1.jpg" alt="SSCI — Photo 1" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/ssci/1553ebdd0aea6d5bef2386eb53c4ae86.jpg" data-caption="SSCI — Photo 2"><img src="photogallery/ssci/1553ebdd0aea6d5bef2386eb53c4ae86.jpg" alt="SSCI — Photo 2" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/ssci/2.jpg" data-caption="SSCI — Photo 3"><img src="photogallery/ssci/2.jpg" alt="SSCI — Photo 3" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/ssci/3.jpg" data-caption="SSCI — Photo 4"><img src="photogallery/ssci/3.jpg" alt="SSCI — Photo 4" loading="lazy" decoding="async"></a></div></section>
-<section class="album" id="tiai"><h2>TIAI IIT Jodhpur</h2><div class="photos"><a class="photo" href="photogallery/tiai/04c0119969418540197c85599de1c480.jpg" data-caption="TIAI — Photo 1"><img src="photogallery/tiai/04c0119969418540197c85599de1c480.jpg" alt="TIAI — Photo 1" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/tiai/1.jpg" data-caption="TIAI — Photo 2"><img src="photogallery/tiai/1.jpg" alt="TIAI — Photo 2" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/tiai/2.jpg" data-caption="TIAI — Photo 3"><img src="photogallery/tiai/2.jpg" alt="TIAI — Photo 3" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/tiai/244704c42c9b349936212367191972b4.jpg" data-caption="TIAI — Photo 4"><img src="photogallery/tiai/244704c42c9b349936212367191972b4.jpg" alt="TIAI — Photo 4" loading="lazy" decoding="async"></a></div></section>
-<section class="album" id="pithoragarh"><h2>Pithoragarh</h2><div class="photos"><a class="photo" href="photogallery/pithoragarh/54395acbf009151ddff9d8c662d37e7f.jpg" data-caption="Pithoragarh — Photo 1"><img src="photogallery/pithoragarh/54395acbf009151ddff9d8c662d37e7f.jpg" alt="Pithoragarh — Photo 1" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/pithoragarh/829aa007b89a426c57a4d13b9cd0bc5f.jpg" data-caption="Pithoragarh — Photo 2"><img src="photogallery/pithoragarh/829aa007b89a426c57a4d13b9cd0bc5f.jpg" alt="Pithoragarh — Photo 2" loading="lazy" decoding="async"></a>
-
-</div></section>
-
-    
-    
-    <section class="album" id="kajligarh"><h2>Kajligarh</h2><div class="photos"><a class="photo" href="photogallery/kajligarh/1.jpg" data-caption="Kajligarh — Photo 1"><img src="photogallery/kajligarh/1.jpg" alt="Kajligarh — Photo 1" loading="lazy" decoding="async"></a>
-<a class="photo" href="photogallery/kajligarh/2.jpg" data-caption="Kajligarh — Photo 2"><img src="photogallery/kajligarh/2.jpg" alt="Kajligarh — Photo 2" loading="lazy" decoding="async"></a>
-
-</div></section></main>
+<div id="gallery-albums" aria-live="polite"></div>
+<p id="gallery-status" class="panel" role="status">Loading photo albums…</p>
+<noscript><p class="panel">Enable JavaScript to display the photo gallery.</p></noscript>
+</main>
 <footer class="site-footer"><div class="wrap footer-inner"><span><strong>Dr. Vikas Chauhan</strong> · Department of Information Technology · NIT Jalandhar</span><a href="mailto:chauhanv@nitj.ac.in">chauhanv@nitj.ac.in</a></div></footer>
-<dialog id="viewer" aria-label="Photo viewer"><div class="controls"><button id="prev" type="button" aria-label="Previous photo">&#8592;</button><span id="caption"></span><button id="next" type="button" aria-label="Next photo">&#8594;</button><button id="close" type="button">Close</button></div><img id="full" alt=""></dialog><script>
-
-  
-  
-const viewer=document.getElementById('viewer'), full=document.getElementById('full'), caption=document.getElementById('caption'); let items=[], index=0;
-function show(){const a=items[index];full.src=a.href;full.alt=a.dataset.caption;caption.textContent=a.dataset.caption;}
-function move(n){index=(index+n+items.length)%items.length;show();}
-document.querySelectorAll('.photo').forEach(a=>a.addEventListener('click',e=>{if(typeof viewer.showModal!=='function')return;e.preventDefault();items=Array.from(a.closest('.album').querySelectorAll('.photo'));index=items.indexOf(a);show();viewer.showModal();}));
-document.getElementById('prev').onclick=()=>move(-1);document.getElementById('next').onclick=()=>move(1);document.getElementById('close').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}});
-</script><script>document.querySelectorAll('.photo img').forEach(img=>{const missing=()=>{img.closest('.photo').classList.add('unavailable')};img.addEventListener('error',missing);if(img.complete&&!img.naturalWidth)missing()});</script>
+<dialog id="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar"><button id="close" type="button" autofocus>Close</button></div>
+  <div class="viewer-stage">
+    <button id="prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <img id="full" alt="">
+    <button id="next" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+  <p id="caption" aria-live="polite"></p>
+</dialog><script src="gallery-offline.js"></script>
+<script src="gallery.js"></script>
 </body></html>
