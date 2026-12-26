@@ -30,7 +30,7 @@ Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
 
 Course Name: Software Engineering
 Course Code: ITDC0206
-Course Level: B. Tech (Information Technology)
+Course Level: B. Tech
 Institute: Dr B R Ambedkar National Institute of Technology Jalandhar
 
 Course Name: Introduction to Programming in C
