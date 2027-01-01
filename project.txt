@@ -1,0 +1,7 @@
+Project Title: Deep Learning based Image Plant Phenotyping for Agricultural Crops
+Status: Completed
+Funding Agency: : AgriHub: Innovation Hub for Agriculture (AI/ML & Deep Learning Center of Excellence)
+
+Project Title: Traffic Flow Forecasting in Indian Road Scenarios
+Status: Ongoing
+Funding Agency: Seed Fund, NIT Jalandhar

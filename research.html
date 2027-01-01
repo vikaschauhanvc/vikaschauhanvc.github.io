@@ -83,25 +83,192 @@
 </ul></section>
 <section class="panel research-projects-panel" aria-labelledby="research-projects">
   <h2 id="research-projects">Research Projects</h2>
-  <p style="margin-bottom: 16px;">Sanctioned research projects.</p>
-
-  <article class="paper-card">
-    <h3>Traffic Flow Forecasting in Indian Road Scenarios</h3>
-    <p><strong>Status:</strong> Sanctioned</p>
-    <p><strong>Sanctioned under:</strong> Seed Fund, NIT Jalandhar</p>
-    <p class="project-description">This research focuses on developing intelligent traffic forecasting models for heterogeneous Indian road networks, characterized by mixed vehicle types, non-lane-based traffic, and varying road and environmental conditions. The project explores adaptive spatio-temporal graph learning, attention-based architectures, and multi-horizon forecasting to capture complex spatial and temporal dependencies in traffic data.</p>
-    <p class="project-objectives"><strong>Research objectives:</strong> Accurate and reliable traffic flow prediction, heterogeneity-aware modeling, explainability, uncertainty quantification, and robust intelligent transportation systems.</p>
-  </article>
-
-  <article class="paper-card" style="margin-bottom: 0;">
-    <h3>Deep Learning based Image Plant Phenotyping for Agricultural Crops</h3>
-    <p><strong>Status:</strong> Sanctioned</p>
-    <p><strong>Sanctioned under:</strong> AgriHub: Innovation Hub for Agriculture (AI/ML &amp; Deep Learning Center of Excellence)</p>
-    <p class="project-description">This project focuses on developing deep learning-based image analysis techniques for automated plant phenotyping of agricultural crops. It explores image-based characterization of plant traits, crop health, growth patterns, and disease-related visual symptoms using computer vision and intelligent learning algorithms.</p>
-    <p class="project-objectives"><strong>Research objectives:</strong> Automated extraction and analysis of plant phenotypic traits, crop health assessment, robust image-based agricultural monitoring, and decision support for precision agriculture.</p>
-  </article>
+  <div id="project-list" aria-live="polite" aria-busy="true">
+    <p>Loading research projects…</p>
+  </div>
+  <noscript><p>Enable JavaScript to display the research projects from project.txt.</p></noscript>
 </section>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span><strong>Dr. Vikas Chauhan</strong> · Department of Information Technology · NIT Jalandhar</span><a href="mailto:chauhanv@nitj.ac.in">chauhanv@nitj.ac.in</a></div></footer>
+
+
+<script>
+(() => {
+  "use strict";
+  const list = document.getElementById("project-list");
+  const localMode = location.protocol === "file:";
+  const refreshMs = 5000;
+  let fileHandle = null;
+  let lastText = null;
+  let busy = false;
+
+  function updateIfChanged(text) {
+    if (lastText === text) return;
+    renderProjects(text);
+    lastText = text;
+  }
+
+  // Remember the selected file when the browser supports persistent handles.
+  async function handleStore(write, handle) {
+    if (!("indexedDB" in window)) return null;
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open("ResearchProjectFile", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("handles");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction("handles", write ? "readwrite" : "readonly");
+        const store = tx.objectStore("handles");
+        const request = write ? store.put(handle, location.pathname) : store.get(location.pathname);
+        tx.oncomplete = () => resolve(request.result);
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    } finally { db.close(); }
+  }
+
+  function parseProjects(text) {
+    const projects = [];
+    let current = null;
+    text.replace(/^\uFEFF/, "").split(/\r?\n/).forEach(line => {
+      const match = line.match(/^\s*(Project Title|Status|Funding Agency|Description|Research Objectives)\s*:\s*(.*)$/i);
+      if (!match) return;
+      const key = match[1].toLowerCase();
+      const value = match[2].replace(/^\s*:\s*/, "").trim();
+      if (key === "project title") {
+        if (current && current.title) projects.push(current);
+        current = { title: value };
+      } else if (current) {
+        current[key] = value;
+      }
+    });
+    if (current && current.title) projects.push(current);
+    return projects;
+  }
+
+  function showMessage(message) {
+    const p = document.createElement("p");
+    p.textContent = message;
+    list.replaceChildren(p);
+    list.setAttribute("aria-busy", "false");
+  }
+
+  function detail(label, value, className) {
+    const p = document.createElement("p");
+    if (className) p.className = className;
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    p.append(strong, document.createTextNode(value || "Not specified"));
+    return p;
+  }
+
+  function renderProjects(text) {
+    const projects = parseProjects(text);
+    if (!projects.length) {
+      showMessage("No research projects found in project.txt.");
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    projects.forEach((project, index) => {
+      const card = document.createElement("article");
+      card.className = "paper-card";
+      if (index === projects.length - 1) card.style.marginBottom = "0";
+      const heading = document.createElement("h3");
+      heading.textContent = project.title;
+      card.append(heading, detail("Status", project.status),
+        detail("Funding Agency", project["funding agency"]));
+      if (project.description) {
+        const p = document.createElement("p");
+        p.className = "project-description";
+        p.textContent = project.description;
+        card.append(p);
+      }
+      if (project["research objectives"]) {
+        card.append(detail("Research objectives", project["research objectives"], "project-objectives"));
+      }
+      fragment.append(card);
+    });
+    list.replaceChildren(fragment);
+    list.setAttribute("aria-busy", "false");
+  }
+
+  async function refreshProjects() {
+    if (busy) return;
+    busy = true;
+    try {
+      let text;
+      if (localMode) {
+        if (!fileHandle) return;
+        const file = await fileHandle.getFile();
+        text = await file.text();
+
+      } else {
+        const response = await fetch("./project.txt", { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        text = await response.text();
+      }
+      updateIfChanged(text);
+    } catch (error) {
+      if (localMode) {
+        if (lastText === null) showMessage("Project data unavailable locally. Open through a local web server.");
+      } else if (lastText === null) {
+        showMessage("Research projects could not be loaded. Keep project.txt in the same folder as this page.");
+      }
+      console.warn("Unable to refresh project.txt:", error);
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function initLocal() {
+    showMessage("Project data unavailable locally. Open through a local web server.");
+    try {
+      const remembered = await handleStore(false);
+      if (remembered && await remembered.queryPermission({ mode: "read" }) === "granted") {
+        fileHandle = remembered;
+        await refreshProjects();
+      }
+    } catch (error) {
+      console.warn("Could not restore the local file connection:", error);
+    }
+  }
+
+  // Local-only drag and drop: no visible picker or connection controls.
+  if (localMode) {
+    const panel = list.closest(".research-projects-panel");
+    panel.addEventListener("dragover", event => event.preventDefault());
+    panel.addEventListener("drop", async event => {
+      event.preventDefault();
+      const item = Array.from(event.dataTransfer.items || []).find(i => i.kind === "file");
+      const file = event.dataTransfer.files[0];
+      if (!file || file.name.toLowerCase() !== "project.txt") return;
+      try {
+        const selected = item && typeof item.getAsFileSystemHandle === "function"
+          ? await item.getAsFileSystemHandle() : null;
+        if (selected && selected.kind === "file") {
+          fileHandle = selected;
+          try { await handleStore(true, selected); } catch (error) { /* optional storage */ }
+          await refreshProjects();
+        } else {
+          fileHandle = null;
+          updateIfChanged(await file.text());
+        }
+      } catch (error) {
+        try { fileHandle = null; updateIfChanged(await file.text()); }
+        catch (readError) { console.warn("Unable to open dropped project file", readError); }
+      }
+    });
+  }
+  if (localMode) initLocal();
+  else refreshProjects();
+  window.setInterval(refreshProjects, refreshMs);
+  window.addEventListener("focus", refreshProjects);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshProjects();
+  });
+})();
+</script>
 
 </body></html>
