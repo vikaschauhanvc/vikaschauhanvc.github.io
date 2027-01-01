@@ -5,8 +5,10 @@ from pathlib import Path
 import webbrowser
 from refresh_publications import refresh as refresh_publications
 from refresh_teaching import refresh as refresh_teaching
+from refresh_profile import refresh as refresh_profile
 refresh_publications()
 refresh_teaching()
+refresh_profile()
 directory = Path(__file__).resolve().parent
 handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
