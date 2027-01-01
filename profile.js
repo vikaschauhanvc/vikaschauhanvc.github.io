@@ -11,6 +11,23 @@
   let lastText = null;
   let pending = false;
 
+  // Accept both individual and combined institute/organization labels.
+  // Normalize whitespace, punctuation, and British spelling in field names.
+  function normalizeField(label) {
+    return label.toLowerCase().replace(/organisation/g, 'organization')
+      .replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
+  }
+
+  function getField(label) {
+    const key = normalizeField(label);
+    if (kind === 'experience' && [
+      'institute', 'institution', 'organization', 'instituteorganization',
+      'institutionorganization', 'instituteororganization', 'institutionororganization',
+      'organizationinstitute', 'organizationinstitution'
+    ].includes(key)) return 'Institute / Organization';
+    return fields.find(field => normalizeField(field) === key);
+  }
+
   // The first field begins a new record. Blank lines and field order after
   // the first field are flexible. Colons inside field values are retained.
   function parse(text) {
@@ -19,8 +36,7 @@
     for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
       const colon = line.indexOf(':');
       if (colon === -1) continue;
-      const label = line.slice(0, colon).trim().toLowerCase();
-      const field = fields.find(f => f.toLowerCase() === label);
+      const field = getField(line.slice(0, colon));
       if (!field) continue;
       const value = line.slice(colon + 1).trim();
       if (field === fields[0]) {
